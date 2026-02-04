@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💘</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffe6eb;
+      text-align: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #d6336c;
+      font-size: 38px;
+    }
+
+    #startImg {
+      width: 280px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #continueBtn, #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #adb5bd;
+      color: white;
+      position: absolute;
+    }
+
+    #warning {
+      font-size: 60px;
+      color: red;
+      font-weight: bold;
+      display: none;
+      margin-top: 30px;
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-6px); }
+      100% { transform: translateX(0); }
+    }
+
+    img.final {
+      margin-top: 30px;
+      width: 320px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1 -->
+  <div id="step1">
+    <img id="startImg" src="hello.PNG">
+    <h1>Hi, are you okay? 😊</h1>
+    <p>Can I ask you a question?</p>
+    <input type="text" id="answer" placeholder="type yes">
+    <br>
+    <button id="continueBtn">Continue</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div id="step2" style="display:none;">
+    <h1>Do you wanna be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes 💘</button>
+    <button id="noBtn">No 😢</button>
+    <div id="warning">STAAWWP ITTT 😭💔</div>
+  </div>
+
+  <script>
+    const continueBtn = document.getElementById("continueBtn");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const answer = document.getElementById("answer");
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const warning = document.getElementById("warning");
+
+    let noAttempts = 0;
+
+    continueBtn.addEventListener("click", () => {
+      if (answer.value.toLowerCase() === "yes") {
+        step1.style.display = "none";
+        step2.style.display = "block";
+        moveNoButton();
+      } else {
+        alert("Type YES 😏");
+      }
+    });
+
+    function moveNoButton() {
+      const padding = 150;
+      const x = Math.random() * (window.innerWidth - padding);
+      const y = Math.random() * (window.innerHeight - padding);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Runs away BEFORE click
+    noBtn.addEventListener("mouseenter", () => {
+      noAttempts++;
+      moveNoButton();
+
+      if (noAttempts === 3) {
+        warning.style.display = "block";
+      }
+    });
+
+    // Extra safety: cancel any click
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>Congratulations 💕🎉</h1>
+        <p>You are officially my Valentine 💘</p>
+        <img class="final" src="final.jpg">
+      `;
+    });
+  </script>
+
+</body>
+</html>
+
+
+      if (noAttempts === 3) {
+        warning.style.display = "block";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>Congratulations 💕🎉</h1>
+        <p>You are officially my Valentine 💘</p>
+        <img src="kkk.PNG">
+      `;
+    });
+  </script>
+
+</body>
+</html>
